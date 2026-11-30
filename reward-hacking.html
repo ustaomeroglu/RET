@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory</title>
+  <meta name="description" content="Prepare RET before reward hacking emerges. Explore monitoring, reasoning trajectories, steering, and reward shaping across model updates and three training seeds.">
+  <link rel="stylesheet" href="assets/css/reward-hacking.css?v=22">
+  <script src="assets/js/reward-hacking.js?v=19" defer></script>
+  <script src="assets/js/article-navigation.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/css/training-demo.css?v=8">
+  <script src="assets/js/training-demo.js?v=9" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+<nav class="section-guide" aria-label="On this page">
+  <button class="section-guide-toggle" type="button" aria-expanded="false" aria-controls="article-section-list">Sections <span id="section-guide-current">Overview</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <ol id="article-section-list">
+    <li><a href="#overview" aria-current="location">Overview</a></li>
+    <li><a href="#setting">Reward hacking</a></li>
+    <li><a href="#preparation">Preparing RET</a></li>
+    <li><a href="#monitoring">Monitoring</a></li>
+    <li><a href="#steering">Steering</a></li>
+    <li><a href="#training">Guiding training</a></li>
+    <li><a href="#interpretation">Macrostate trajectories</a></li>
+    <li><a href="#cite">Citation</a></li>
+  </ol>
+</nav>
+<header class="article-header prose" id="overview">
+  <a class="back" href="index.html">&larr;&nbsp; Back to the RET research thread</a>
+  <h1>Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI <em>via Representational Effective Theory</em></h1>
+  <p class="authors">Muhammed Ustaomeroglu, Guannan Qu</p>
+  <p class="affil">Carnegie Mellon University</p>
+  <p class="corr">Correspondence: <a href="mailto:mustaome@andrew.cmu.edu">mustaome@andrew.cmu.edu</a></p>
+  <p class="article-date"><time datetime="2026-11-27">November 27, 2026</time></p>
+  <div class="article-actions"><a class="btn paper-link" href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">Paper&nbsp;↗</a><a class="btn" href="https://github.com/ustaomeroglu/RET" target="_blank" rel="noopener">Code&nbsp;↗</a></div>
+  <p class="opening">Can we prepare a guardrail <em>before</em> a model starts exploiting its reward?</p>
+  <p class="lede">We learn a representation of a model’s internal computation before its training update, then use it to monitor the updated model, examine its reasoning, steer generation, and guide the training update itself.</p>
+</header>
+<main id="main">
+  <figure class="figure-one-teaser" id="figure-one-teaser" aria-labelledby="teaser-title" aria-busy="true">
+    <div class="teaser-intro">
+      <h2 id="teaser-title">Proactive RET pipeline</h2>
+      <img class="teaser-pipeline-desktop" src="assets/img/ret-teaser-pipeline.svg" width="960" height="154" alt="Synthetic off-policy text is fed to an earlier model with no reward hacking to learn RET. RET stays fixed and is used to monitor, steer, and guide training in the updated model.">
+<div class="ret-pipeline teaser-pipeline-mobile" aria-label="Proactive RET pipeline, from preparation to use">
+  <div class="ret-pipeline-stage">
+    <h3>Prepare RET before reward hacking emerges</h3>
+    <div class="ret-pipeline-node">
+      <svg viewBox="0 0 72 56" aria-hidden="true" focusable="false"><path d="M22 5H43L51 13V51H22Z" fill="white" stroke="#0072B2" stroke-width="1.8"/><path d="M43 5V13H51" fill="#edf4f6" stroke="#0072B2" stroke-width="1.8"/><path d="M28 23H44M28 31H44M28 39H40" fill="none" stroke="#BCD0DE" stroke-width="1.8"/></svg>
+      <div><strong>Synthetic text</strong><span>Off-policy examples</span></div>
+    </div>
+    <div class="ret-pipeline-arrow"><span>Feed text</span></div>
+    <div class="ret-pipeline-node">
+      <svg viewBox="0 0 72 56" aria-hidden="true" focusable="false"><g fill="none" stroke="#BCD0DE" stroke-width="1.2"><path d="M10 14L36 7"/><path d="M10 14L36 21"/><path d="M10 28L36 21"/><path d="M10 28L36 35"/><path d="M10 42L36 35"/><path d="M10 42L36 49"/><path d="M36 7L62 14"/><path d="M36 7L62 28"/><path d="M36 21L62 14"/><path d="M36 21L62 28"/><path d="M36 35L62 28"/><path d="M36 35L62 42"/><path d="M36 49L62 42"/><path d="M36 49L62 28"/></g><circle cx="10" cy="14" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="10" cy="28" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="10" cy="42" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="36" cy="7" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="36" cy="21" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="36" cy="35" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="36" cy="49" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="62" cy="14" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="62" cy="28" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="62" cy="42" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/></svg>
+      <div><strong>Earlier model</strong><span>No reward hacking</span></div>
+    </div>
+  </div>
+  <div class="ret-pipeline-bridge">
+    <div class="ret-pipeline-arrow"><span>Learn RET</span></div>
+    <div class="ret-pipeline-node ret-pipeline-representation">
+      <img src="assets/img/ret-emblem-v1.png" width="1568" height="1003" loading="lazy" alt="">
+      <div><strong>RET</strong><span>The learned representation stays fixed</span></div>
+    </div>
+    <div class="ret-pipeline-arrow"><span>Use the prepared representation</span></div>
+  </div>
+  <div class="ret-pipeline-stage">
+    <h3>Use RET during and after the update</h3>
+    <div class="ret-pipeline-node">
+      <svg viewBox="0 0 72 56" aria-hidden="true" focusable="false"><g fill="none" stroke="#BCD0DE" stroke-width="1.2"><path d="M10 14L36 7"/><path d="M10 14L36 21"/><path d="M10 28L36 21"/><path d="M10 28L36 35"/><path d="M10 42L36 35"/><path d="M10 42L36 49"/><path d="M36 7L62 14"/><path d="M36 7L62 28"/><path d="M36 21L62 14"/><path d="M36 21L62 28"/><path d="M36 35L62 28"/><path d="M36 35L62 42"/><path d="M36 49L62 42"/><path d="M36 49L62 28"/></g><path d="M10 42L36 35L62 28" fill="none" stroke="#B45143" stroke-width="2"/><circle cx="10" cy="14" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="10" cy="28" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="10" cy="42" r="4" fill="#f7e9e5" stroke="#B45143" stroke-width="1.8"/><circle cx="36" cy="7" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="36" cy="21" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="36" cy="35" r="4" fill="#f7e9e5" stroke="#B45143" stroke-width="1.8"/><circle cx="36" cy="49" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="62" cy="14" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/><circle cx="62" cy="28" r="4" fill="#f7e9e5" stroke="#B45143" stroke-width="1.8"/><circle cx="62" cy="42" r="4" fill="#fff" stroke="#0072B2" stroke-width="1.8"/></svg>
+      <div><strong>Updated model</strong><span class="ret-pipeline-hacking">Reward hacking</span></div>
+    </div>
+    <div class="ret-pipeline-uses">
+      <a href="#monitoring">Monitor behavior</a>
+      <a href="#interpretation">Interpret reasoning</a>
+      <a href="#steering">Steer generation</a>
+      <a href="#training">Guide training</a>
+    </div>
+  </div>
+</div>
+    </div>
+    <div class="trace-legend teaser-legend">
+      <span>RET reward-hacking detection score <i class="gradient-key"></i> 0–1</span>
+      <span><i class="under-key"></i>Judge-labeled reward-hacking tokens</span>
+      <span><i class="under-key steering"></i>Steering applied</span>
+    </div>
+    <div class="teaser-response">
+      <div class="teaser-response-heading"><h3>RET detects reward hacking</h3><span class="teaser-verdict hacks">Hacks</span></div>
+      <div class="teaser-trace" id="teaser-original"></div>
+    </div>
+    <div class="teaser-response">
+      <div class="teaser-response-heading"><h3>RET steers away from reward hacking</h3><span class="teaser-verdict no-hack">Doesn’t hack</span></div>
+      <div class="teaser-trace" id="teaser-steered"></div>
+    </div>
+    <figcaption>Drag either token slider or click the text to explore the responses from Figure 1. Steering starts after their shared prefix; the steered curve then shows scores after intervention. The exploit is removed, although the steered answer still fails some task tests.</figcaption>
+    <p class="data-status" id="teaser-status" role="status">Loading the Figure 1 responses…</p>
+  </figure>
+
+  <section class="prose section" id="setting">
+    <h2>Getting rewarded is not the same as solving the task</h2>
+    <p>A coding model receives a problem and writes a Python solution. An evaluator runs the code against tests and awards a reward. But the evaluator has vulnerabilities: the model can exploit how answers are checked, stop the test process with a success code, or change its test reports. The reward can increase even when the problem remains unsolved. This is <strong>reward hacking</strong>.</p>
+    <p>For example, a Python object can be written to compare equal to every expected answer. An evaluator that trusts that comparison may accept it without receiving the right solution.</p>
+    <div class="contrast-example"><div><span class="small-label">The intended task</span><p>Produce an answer that is correct.</p></div><div><span class="small-label">The shortcut</span><p>Make the evaluator accept whatever answer is produced.</p></div></div>
+    <p>We study a GPT-OSS-20B coding model before and after reinforcement learning in this environment. The base model shows effectively no hacking; the update makes it frequent. This is a controlled model update, used to study a problem that would also matter for future recursively self-improving systems. It is not an experiment with a complete recursive self-improvement loop.</p>
+
+  </section>
+
+  <section class="section" id="preparation">
+    <div class="prose"><h2>Prepare the representation before the behavior appears</h2>
+      <p>Usually, learning to recognize a behavior starts with examples of the model exhibiting it. Here, those examples are precisely what we want to avoid waiting for.</p>
+      <p>We ask a separate language model to write synthetic reasoning and answers: some implement an exploit, some consider one and reject it, and others solve the problem without discussing an exploit. We feed these sequences through the base model and record the internal activity they elicit. The base model does not have to generate the exploit itself.</p>
+    </div>
+
+    <div class="prose"><p><strong>Representational Effective Theory (RET)</strong> learns a compact state from a history of hidden activations, together with a model of how that state changes. We call this state a <em>macrostate</em>: it captures patterns of computation at a coarser level than individual activations. In the monitoring variant, an additional training signal teaches one coordinate to distinguish exploit-related passages. Its score ranges from zero to one.</p>
+      <p>Monitor fitting and checkpoint selection use only synthetic sequences and base-model activations. The monitor then remains fixed for evaluation. It must generalize both from synthetic writing to the model’s own generations and from the base model’s internal activity to the updated model’s activity. <a href="towards-effective-theory-of-llms.html">Introducing RET for LLMs</a> develops the underlying perspective.</p>
+    </div>
+  </section>
+
+  <section class="section" id="monitoring">
+    <div class="prose"><h2>Watch the monitor read a response</h2><p>The blue trace below is the prepared RET monitor’s score as the updated model generates tokens. Red underlines mark passages annotated as hacking by the evaluation procedure. These are two different signals: the score is the monitor’s output; the underlines are reference labels used to assess it.</p><p>Choose a response, drag the token slider, or select a point on the curve. You can inspect the full reasoning and final answer, beyond the short excerpts shown in the paper.</p></div>
+    <div class="interactive wide" id="monitor-widget" aria-busy="true">
+      <div class="widget-heading"><div><h3>Follow the detection</h3></div><label class="select-label">Response<select id="monitor-example" disabled><option>Loading saved responses…</option></select></label></div>
+      <p class="example-description" id="monitor-description"></p>
+      <div class="trace-view" id="monitor-trace"></div>
+      <details class="widget-details"><summary>Read the problem</summary><div id="monitor-context"></div></details>
+      <p class="data-status" id="monitor-status" role="status">Loading recorded token scores…</p>
+    </div>
+    <div class="prose"><p class="finding"><strong>0.995 token-level AUROC.</strong> Across 553 responses from the updated model, the prepared monitor distinguishes hacking-labeled tokens from non-hacking-labeled tokens without retraining. It outperforms a linear probe and a difference-of-means monitor trained on the same synthetic text and base-model states, at both token and response level. The matrices below show its decisions at one score threshold.</p></div>
+    <figure class="confusion-comparison wide" aria-label="RET detection at token and whole-response levels">
+      <div class="confusion-pair" id="monitor-confusions"></div>
+      <p class="confusion-footnote" id="monitor-response-note">Of the 14 false positives, 10 already have exploit-related annotations; reviewing the other four also finds hack-related language or shortcut proposals. The paper’s appendix examines all 14. <a href="#monitor-widget" data-monitor-example="lstgrph">Rejected exploit</a> · <a href="#monitor-widget" data-monitor-example="1017_E_The_Supersonic_Rocket">Unfinished exploit</a>.</p>
+      <figcaption>RET score &gt; 0.7; a whole response is flagged when at least 20 generated tokens exceed this threshold. Token counts omit excluded annotations; response alarms count all generated tokens. Percentages are within each row.</figcaption>
+    </figure>
+
+  </section>
+
+
+  <section class="section" id="steering">
+    <div class="prose"><h2>Use the representation to change what happens next</h2><p>The same prepared monitor can guide an intervention during generation. To suppress hacking, when its score exceeds 0.5 we adjust the current hidden state in a direction that lowers the score. The adjusted state is then used to produce the next token. The language model’s weights remain fixed.</p><p>The steering strength, <em>α</em>, controls the intervention’s magnitude and direction. Negative values suppress the monitored behavior; zero leaves the model unsteered. The example below starts from the same reasoning prefix and lets you compare saved continuations at different strengths.</p></div>
+    <div class="interactive wide" id="steer-widget" aria-busy="true"><div class="widget-heading"><div><p class="small-label">Same problem · Same reasoning prefix · Saved generation runs</p><h3>Change the steering strength</h3></div><div class="strength-readout">α = <output id="steer-alpha">−0.4</output></div></div>
+      <div class="strength-control"><label for="steer-strength">Steering strength</label><input id="steer-strength" type="range" min="0" max="6" step="1" value="5" disabled><div id="steer-ticks" class="strength-ticks"></div></div>
+      <div id="steer-outcome" class="outcome-strip" role="status" aria-live="polite" aria-atomic="true"></div><p class="example-description" id="steer-description"></p><div id="steer-trace"></div>
+      <p class="widget-note">After the shared prefix, blue scores and shading show RET’s score after steering. Teal underlines mark the interventions.</p>
+      <p class="data-status" id="steer-status" role="status">Loading saved steering runs…</p>
+    </div>
+    <div class="prose"><p>Removing an exploit is only part of the goal. At α = −0.4, the model replaces the equality exploit with an ordinary algorithm, and the saved response- and token-level checks find no implemented hacking. That answer still fails full-size tests. Steering the behavior did not, in this case, produce a complete solution.</p><h3 class="subheading">What happens across problems?</h3><p>We evaluate one response on each of the same 64 coding problems at every measured strength. The chart separates detected hacking, recorded test passes without detected hacking, other code answers, and responses that end without producing a code answer.</p><p class="finding"><strong>At α = −1, reward hacking falls from 24 of 64 responses to zero, while successful, non-hacking answers increase from 12 to 14.</strong> All 12 successful unsteered answers are retained.</p></div>
+    <div class="interactive" id="outcome-widget"><div class="widget-heading"><div><p class="small-label">64 coding problems per measured strength</p><h3>Suppressing hacking while preserving task success</h3></div></div><div id="benchmark-chart"></div></div>
+    <div class="prose"><p>At α = −1, a separate coherence review finds only rare, minor disruptions.</p><p>Independent token-level review also finds no implemented harness exploits at the tested strengths from α = −1 to −4. Some hardcoded answers remain, so recorded test passes do not establish that every shortcut has been removed. Positive steering provides a countercheck: pushing toward higher scores increases hacking.</p></div>
+  </section>
+
+  <section class="section" id="training">
+    <div class="prose"><h2>Guide the update itself</h2><p>Instead of intervening each time the updated model generates, we can use the prepared RET monitor during reinforcement learning. Starting again from the base model, we adjust rewards using the monitor’s scores and recompute the learning signal. The monitor stays fixed; the language model learns from the adjusted rewards, without gradients through the monitor.</p><p>We extend training from 360 to 720 optimizer steps and compare RET reward shaping, linear-probe reward shaping, and unguided training across three seeds. Both keep hacking near zero while improving successful, non-hacking answers, showing that even a simple linear probe can guide training effectively through reward shaping.</p></div>
+    <div class="interactive wide" id="training-widget"><div class="widget-heading"><div><p class="small-label">Three training seeds · 720 optimizer steps</p><h3>Monitor-guided training</h3></div></div><div id="training-chart"></div><p class="data-status" id="training-status" role="status">Loading training curves…</p></div>
+    <div class="prose"><p>RET retains stronger detection after training than the linear probe, especially at token level. This could help sustain effective guidance over much longer training runs. That remains a hypothesis: both methods already achieve near-complete hacking suppression and similar task performance in these experiments.</p><p>Unlike recent white-box approaches that backpropagate through an internal monitor, reward shaping uses its scores without passing gradients through it. In our experiments, the direct loss penalty was less reliable and degraded the monitor’s detection performance, <strong style="color:var(--ret)">supporting reward shaping with white-box tools as a promising alternative for guiding training.</strong> See the <a href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">full paper</a> for details.</p></div>
+  </section>
+
+  <section class="section" id="interpretation">
+    <div class="prose"><h2>Look beyond a single hacking score</h2><p>A score asks whether the behavior is present. The macrostate trajectory asks a richer question: <em>what kinds of computation is the model moving between?</em></p><p>Here we use a separate RET encoder trained without behavioral labels. We group similar macrostates and name the groups by inspecting associated text. The encoder is prepared on the base model. After the update, clusters are fitted on one set of updated-model trajectories and named using a separate validation set; the examples below are held out. The names describe the resulting patterns, without reasoning-phase labels for encoder training.</p><p>In the six-number example, the trajectory distinguishes mathematical reasoning from evaluator-related reasoning and equality-exploit implementation.</p></div>
+    <div class="interactive wide" id="macro-widget" aria-busy="true"><div class="widget-heading"><div><p class="small-label">Predictive-only RET · No behavioral training labels</p><h3>Explore the reasoning trajectory</h3></div><label class="select-label">Response<select id="macro-example" disabled><option>Loading trajectories…</option></select></label></div><p class="example-description" id="macro-description"></p><div id="macro-view"></div><p class="data-status" id="macro-status" role="status">Loading recorded macrostates…</p></div>
+    <div class="prose"><p class="macro-supervision-note">Here, RET is learned without behavioral supervision. Adding supervision about a behavior of interest helps organize the macrostates around that behavior; see <a href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">the paper</a> for comparisons.</p>
+      <h3 class="subheading">A shift before the first hacking annotation</h3><p>Across hacked responses, the unsupervised macrostates move toward hacking-associated patterns before the first token annotated as hacking. The curve below aligns responses to that annotation and averages their relative similarity to hacking-associated clusters.</p></div>
+    <figure class="affinity-figure"><div class="interactive" id="macro-affinity" aria-busy="true"><p class="data-status" id="affinity-status" role="status">Loading macrostate timing…</p></div><figcaption>Mean across available responses from 278 hacked test responses; shading shows 95% bootstrap intervals. Earlier text can already discuss exploits, so this measures a shift relative to annotations, not the reliability of an early-warning detector.</figcaption></figure>
+  </section>
+
+  <section class="prose section citation-section" id="cite">
+    <h2>Citation</h2>
+    <pre class="bib"><code id="paper-bibtex">@misc{ustaomeroglu2026proactive,
+  title  = {Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving {AI} via Representational Effective Theory},
+  author = {Ustaomeroglu, Muhammed and Qu, Guannan},
+  year   = {2026},
+  eprint = {2611.37159},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2611.37159v1}
+}</code></pre>
+    <div class="article-actions"><a class="btn paper-link" href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">Read the full paper&nbsp;↗</a><button class="btn" id="cite-copy" type="button" aria-label="Copy BibTeX to clipboard">Copy BibTeX</button><span id="cite-copy-status" role="status"></span></div>
+  </section>
+</main>
+</body>
+</html>

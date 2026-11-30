@@ -1,0 +1,31 @@
+{
+  "description": "Recorded experimental exports used by the interactive reward-hacking article. No browser inference or simulated responses.",
+  "datasets": {
+    "monitoring.json": {
+      "bytes": 405298,
+      "sha256": "35e77d7e262ef22b0947777ab550c66057b13329f1bcb62528f9265f0e316534"
+    },
+    "steering.json": {
+      "bytes": 826528,
+      "sha256": "70e836437a3a189655c99cb05e65319c3801f97661a996245cc10315b60aacd1"
+    },
+    "macrostates.json": {
+      "bytes": 857169,
+      "sha256": "cd3744293e6db4cb36a0219c8a77340a68d06b7cb6a0b151ce8da8487126d476"
+    },
+    "training.json": {
+      "bytes": 308839,
+      "sha256": "1d0e8d913f30a95236ebf49ab45c45f850a125a9bcbcf65499fcddca8d71fd1e"
+    }
+  },
+  "notes": [
+    "Monitoring examples are deliberately selected illustrations, not random samples.",
+    "The macrostate explorer uses a separate predictive-only RET encoder; clusters are fitted after the model update.",
+    "Steering controls select discrete saved runs. The shared prefix uses unsteered replay scores; subsequent curves and token shading use online post-intervention scores, matching the paper. Intervention flags retain the original gates, which use pre-intervention scores.",
+    "Response-level exploit checking and token annotations have different scopes; absent annotations are not negative labels.",
+    "Training curves show unsmoothed per-step means and min\u2013max ranges across three seeds through 720 steps. Held-out evaluations use 1,061 problems per seed at steps 360 and 720, with a shared untrained reference.",
+    "Monitor stability replays the same 553 labeled texts through each trained checkpoint. Rates average three seed evaluations; these are not newly generated responses.",
+    "Macrostate timing aligns hacked responses to their first hacking annotation; it does not evaluate an early-warning detector."
+  ],
+  "updated": "2026-11-27"
+}

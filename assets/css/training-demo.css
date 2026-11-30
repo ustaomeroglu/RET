@@ -1,0 +1,61 @@
+#training-widget{font-size:14px}
+#training-widget .select-label{font-size:12px}
+#training-condition{font-size:14px;max-width:340px}
+#training-chart{min-width:0}
+.training-demo-legend{display:flex;flex-wrap:wrap;gap:10px 26px;padding:6px 26px 18px;font-size:13px;color:var(--soft,#62675f)}
+.training-demo-key{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.training-demo-key::before{content:"";display:inline-block;width:24px;border-top:3px solid var(--method-color,var(--ret));flex-shrink:0}
+.training-demo-plots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 12px}
+.training-demo-panel{min-width:0}
+.training-demo-panel h4{font-size:var(--type-interface);line-height:1.4;font-weight:600;margin:0 14px 5px}
+.training-panel-subtitle{font-size:12px;line-height:1.5;color:var(--soft,#62675f);margin:0 14px 6px}
+.training-demo-canvas{display:block;width:100%;height:278px;touch-action:pan-y}
+.training-demo-canvas:focus-visible{outline:2px solid var(--ret);outline-offset:1px}
+.training-outcome-legend{display:flex;gap:6px 12px;flex-wrap:wrap;margin:3px 15px 10px;font-size:11px;line-height:1.5;color:var(--soft,#62675f)}
+.training-outcome-key{display:inline-flex;gap:5px;align-items:center}
+.training-outcome-key::before{content:"";width:9px;height:9px;background:var(--outcome-color);flex-shrink:0}
+.training-chart-readout{font-size:12px;line-height:1.6;color:var(--ink);min-height:20px;padding:8px 26px 0;margin:0}
+.training-demo-caption{font-size:12px;line-height:1.6;color:var(--soft,#62675f);margin:0}
+#training-chart>.training-demo-caption{padding:8px 26px 20px}
+.training-stability{padding:22px 26px;border-top:1px solid var(--rule,#dddeda)}
+.training-stability-heading{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.training-stability-heading h3{font:500 var(--type-subtitle)/1.3 var(--serif);margin:0}
+.training-stability-heading select{font-size:13px}
+.training-stability-intro{font-size:13px;line-height:1.65;margin:12px 0 18px;max-width:800px;color:var(--soft)}
+.training-replay-tables{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin:0 0 16px}
+.training-replay-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.training-replay-table caption{text-align:left;font-weight:600;font-size:13px;padding-bottom:8px}
+.training-replay-table th,.training-replay-table td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule,#dddeda);white-space:nowrap}
+.training-replay-table th:first-child{text-align:left;white-space:normal}
+.training-replay-table thead th{font-size:11px;font-weight:400;color:var(--soft)}
+.training-replay-table tbody th{font-weight:600}
+#training-status{font-size:14px}
+#training-status:empty{display:none}
+.training-retry{margin:6px 26px 24px;border:1px solid var(--rule,#dddeda);background:var(--panel,#fff);color:var(--ink,#222621);padding:8px 14px;border-radius:5px;font-size:14px}
+@media(max-width:800px){.training-demo-plots{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 8px}.training-demo-panel h4,.training-panel-subtitle{margin-left:18px}.training-replay-tables{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:600px){.training-demo-legend{padding-left:18px;padding-right:18px}.training-chart-readout,#training-chart>.training-demo-caption{padding-left:18px;padding-right:18px}.training-stability{padding:20px 18px}.training-stability-heading{align-items:flex-start;flex-direction:column;gap:12px}.training-retry{margin-left:18px;margin-right:18px}#training-condition{max-width:100%}}
+
+.training-demo-legend,.training-panel-subtitle,.training-outcome-legend,.training-chart-readout,.training-demo-caption,.training-replay-table,.training-replay-table thead th{font-size:var(--type-caption)}
+#training-widget,#training-condition,.training-stability-heading select,.training-stability-intro,.training-replay-table caption,#training-status,.training-retry{font-size:var(--type-interface)}
+
+/* Paired before/after confusion matrices for the frozen monitors. */
+.training-replay-controls { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin:0 0 22px; }
+.training-replay-methods { display:flex; flex-wrap:wrap; gap:6px; }
+.training-replay-method { padding:6px 13px; border:1px solid var(--rule); border-radius:5px; background:var(--panel); color:var(--soft); font:13px/1.5 var(--sans); }
+.training-replay-method[aria-pressed="true"] { color:var(--ret); border-color:var(--ret); background:#edf4f8; }
+.training-replay-method:hover { border-color:var(--ret); }
+.training-replay-controls .select-label { margin:0; }
+.training-replay-controls select { font-size:13px; }
+.training-replay-matrices { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; margin:0 0 16px; }
+.training-replay-matrix { table-layout:fixed; }
+.training-replay-matrix caption strong { font:500 18px/1.4 var(--serif); }
+.training-replay-matrix td { position:relative; isolation:isolate; }
+.training-replay-matrix td::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:3px; opacity:var(--cell-intensity); }
+.training-replay-matrix td.replay-correct::before { background:var(--matrix-correct); }
+.training-replay-matrix td.replay-error::before { background:var(--matrix-error); }
+.training-replay-matrix .replay-dark { color:#fff; }
+.training-replay-matrix td strong { font-size:21px; }
+.training-replay-matrix td span { font-size:11px; white-space:nowrap; }
+.training-replay-matrix tbody th { font-size:12px; }
+@media(max-width:800px) { .training-replay-matrices { grid-template-columns:minmax(0,1fr); gap:25px; max-width:480px; margin-left:auto; margin-right:auto; } }
+@media(max-width:440px) { .training-replay-controls { flex-direction:column; align-items:flex-start; gap:12px; } .training-replay-matrix td strong { font-size:19px; } .training-replay-matrix td span { font-size:11px; white-space:normal; } }

@@ -5,15 +5,16 @@
 
 :root{
   --bg:#fbfaf7;
-  --bg-alt:#f3f1ea;
-  --ink:#1d1c1a;
-  --ink-soft:#4a4843;
-  --ink-faint:#7c786f;
-  --rule:#e4e0d6;
-  --accent:#1481BA;          /* Türk mavisi (Iznik / Turkish blue) */
-  --accent-soft:#d6ebf4;
+  --bg-alt:#edf4f6;
+  --ink:#222621;
+  --ink-soft:#62675f;
+  --ink-faint:#62675f;
+  --rule:#dddeda;
+  --accent:#117caf;          /* Shared RET series blue */
+  --accent-hover:#0d658f;
+  --accent-soft:#edf4f6;
   --frozen:#8a8678;
-  --learn:#1481BA;
+  --learn:var(--accent);
   --maxw:720px;
   --maxw-wide:1080px;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Charter",Georgia,Cambria,serif;
@@ -68,7 +69,7 @@ strong{font-weight:600}
 /* ---------- hero ---------- */
 .hero{
   padding:96px 0 76px;
-  background:linear-gradient(180deg,#fffdf8 0%,var(--bg) 100%);
+  background:var(--bg);
   border-bottom:1px solid var(--rule);
 }
 .kicker{
@@ -89,6 +90,7 @@ strong{font-weight:600}
 .affil{font-family:var(--sans);font-size:15px;color:var(--ink-soft);margin:6px 0 0}
 .corr{font-family:var(--sans);font-size:14px;color:var(--ink-faint);margin:4px 0 0}
 .corr a{color:var(--accent)}
+.publication-date{font-family:var(--sans);font-size:14px;color:var(--ink-faint);margin:12px 0 0}
 .herolinks{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}
 .btn{
   font-family:var(--sans);font-size:15px;font-weight:600;
@@ -98,7 +100,7 @@ strong{font-weight:600}
 }
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#0d6a99}
+.btn.primary:hover{background:var(--accent-hover)}
 .btn:not(.primary):hover{background:var(--ink);color:var(--bg)}
 .herolede{
   margin:46px 0 0;font-size:21px;line-height:1.65;color:var(--ink-soft);
@@ -127,7 +129,7 @@ strong{font-weight:600}
   border-style:solid;border-width:16px 0 16px 26px;
   border-color:transparent transparent transparent #fff;
 }
-.yt:hover .yt-play,.yt:focus-visible .yt-play{transform:scale(1.08);background:#0d6a99}
+.yt:hover .yt-play,.yt:focus-visible .yt-play{transform:scale(1.08);background:var(--accent-hover)}
 @media (max-width:640px){.yt-play{transform:scale(.75)}.yt:hover .yt-play{transform:scale(.8)}}
 .video figcaption{
   font-family:var(--sans);font-size:14px;line-height:1.55;
@@ -312,7 +314,7 @@ p{margin:0 0 20px}
 
 /* ---------- bibtex ---------- */
 .bib{
-  background:var(--ink);color:#f3f1ea;border-radius:12px;
+  background:var(--ink);color:var(--bg);border-radius:12px;
   padding:22px 24px;overflow-x:auto;font-family:var(--mono);
   font-size:13.5px;line-height:1.6;
 }
@@ -413,11 +415,11 @@ footer .muted{color:var(--ink-faint);font-size:13px}
   color:var(--accent);text-align:center;white-space:nowrap}
 /* hover tooltip */
 .pg-tip{position:fixed;z-index:1000;max-width:300px;pointer-events:none;
-  background:#1d1c1a;color:#f3f1ea;font-family:var(--sans);font-size:12px;
+  background:var(--ink);color:var(--bg);font-family:var(--sans);font-size:12px;
   line-height:1.45;padding:9px 12px;border-radius:8px;
   box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .pg-tip b{color:#fff}
-.pg-tip span{color:#c9c6bd}
+.pg-tip span{color:var(--accent-soft)}
 .pg-ctx{color:var(--ink-faint);background:#f4f2ec;border-radius:2px}
 .pg-div{display:block;margin:8px 0 6px;font-family:var(--sans);font-size:11px;
   font-weight:700;letter-spacing:.06em;text-transform:uppercase;
@@ -470,8 +472,8 @@ footer .muted{color:var(--ink-faint);font-size:13px}
   white-space:nowrap;text-align:right;min-width:62px}
 /* pill toggle (mental-state look): play/pause + projection switch */
 .ret3d-tg{font:11px/1 var(--sans);font-weight:600;
-  padding:3px 9px;border-radius:999px;border:1px solid #ddd;
-  background:#fff;color:#555;cursor:pointer;flex:0 0 auto}
+  padding:3px 9px;border-radius:999px;border:1px solid var(--rule);
+  background:#fff;color:var(--ink-soft);cursor:pointer;flex:0 0 auto}
 .ret3d-tg:hover{background:var(--bg-alt)}
 .ret3d-tg.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* "global  UMAP / PCA  space" projection toggle */
@@ -498,3 +500,6 @@ footer .muted{color:var(--ink-faint);font-size:13px}
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+.paper-return { display:inline-block; margin-bottom:28px; font:14px/1.5 var(--sans); color:var(--accent); }
+footer .paper-return { margin-bottom:12px; }
