@@ -5,7 +5,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* A timeline rather than a numbered publication list. */
-.entries li{position:relative}.entries li::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--rule)}.entries li:first-child::before{top:40px}.entries li:last-child::before{bottom:auto;height:40px}.entry{grid-template-columns:11px 1fr 35px;gap:27px}.timeline-marker{display:block;width:11px;height:11px;border:1.5px solid var(--blue);border-radius:50%;background:var(--bg);margin-top:4px;position:relative;z-index:1}.entries li:first-child .timeline-marker{background:var(--blue)}
+.entries li{position:relative}.entries li::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--rule)}.entries li:first-child::before{top:40px}.entries li:last-child::before{bottom:auto;height:40px}.entry{grid-template-columns:11px 1fr 35px;gap:27px}.timeline-marker{display:block;width:11px;height:11px;border:1.5px solid var(--blue);border-radius:50%;background:var(--blue);margin-top:4px;position:relative;z-index:1}
 @media(max-width:600px){.entry{grid-template-columns:11px 1fr 18px;gap:17px}.entries li:first-child::before{top:36px}.entries li:last-child::before{height:36px}}
 
 .series-note{font-size:13px;color:var(--soft);margin:20px 0 0;line-height:1.6}
