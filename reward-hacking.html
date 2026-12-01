@@ -38,7 +38,7 @@
   <p class="affil">Carnegie Mellon University</p>
   <p class="corr">Correspondence: <a href="mailto:mustaome@andrew.cmu.edu">mustaome@andrew.cmu.edu</a></p>
   <p class="article-date"><time datetime="2026-11-27">November 27, 2026</time></p>
-  <div class="article-actions"><a class="btn paper-link" href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">Paper&nbsp;↗</a><a class="btn" href="https://github.com/ustaomeroglu/RET" target="_blank" rel="noopener">Code&nbsp;↗</a></div>
+  <div class="article-actions"><a class="btn paper-link" href="https://arxiv.org/abs/2611.37159" target="_blank" rel="noopener">Paper&nbsp;↗</a><a class="btn" href="https://github.com/ustaomeroglu/RET" target="_blank" rel="noopener">Code&nbsp;↗</a></div>
   <p class="opening">Can a representation learned <em>before</em> a model update help us understand and monitor its future behavior, steer its responses, and guide its training?</p>
   <p class="lede">We investigate this with Representational Effective Theory (RET), which learns compact macroscopic states from a model’s internal computation. Reward hacking in a coding model provides a test case for using these representations across training updates.</p>
 </header>
@@ -159,13 +159,13 @@
   <section class="section" id="training">
     <div class="prose"><h2>Guide the update itself</h2><p>Instead of intervening each time the updated model generates, we can use the prepared RET monitor during reinforcement learning. Starting again from the base model, we adjust rewards using the monitor’s scores and recompute the learning signal. The monitor stays fixed; the language model learns from the adjusted rewards, without gradients through the monitor.</p><p>We extend training from 360 to 720 optimizer steps and compare RET reward shaping, linear-probe reward shaping, and unguided training across three seeds. Both keep hacking near zero while improving successful, non-hacking answers, showing that even a simple linear probe can guide training effectively through reward shaping.</p></div>
     <div class="interactive wide" id="training-widget"><div class="widget-heading"><div><p class="small-label">Three training seeds · 720 optimizer steps</p><h3>Monitor-guided training</h3></div></div><div id="training-chart"></div><p class="data-status" id="training-status" role="status">Loading training curves…</p></div>
-    <div class="prose"><p>RET retains stronger detection after training than the linear probe, especially at token level. This could help sustain effective guidance over much longer training runs. That remains a hypothesis: both methods already achieve near-complete hacking suppression and similar task performance in these experiments.</p><p>Unlike recent white-box approaches that backpropagate through an internal monitor, reward shaping uses its scores without passing gradients through it. In our experiments, the direct loss penalty was less reliable and degraded the monitor’s detection performance, <strong style="color:var(--ret)">supporting reward shaping with white-box tools as a promising alternative for guiding training.</strong> See the <a href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">full paper</a> for details.</p></div>
+    <div class="prose"><p>RET retains stronger detection after training than the linear probe, especially at token level. This could help sustain effective guidance over much longer training runs. That remains a hypothesis: both methods already achieve near-complete hacking suppression and similar task performance in these experiments.</p><p>Unlike recent white-box approaches that backpropagate through an internal monitor, reward shaping uses its scores without passing gradients through it. In our experiments, the direct loss penalty was less reliable and degraded the monitor’s detection performance, <strong style="color:var(--ret)">supporting reward shaping with white-box tools as a promising alternative for guiding training.</strong> See the <a href="https://arxiv.org/abs/2611.37159" target="_blank" rel="noopener">full paper</a> for details.</p></div>
   </section>
 
   <section class="section" id="interpretation">
     <div class="prose"><h2>Look beyond a single hacking score</h2><p>A score asks whether the behavior is present. The macrostate trajectory asks a richer question: <em>what kinds of computation is the model moving between?</em></p><p>Here we use a separate RET encoder trained without behavioral labels. We group similar macrostates and name the groups by inspecting associated text. The encoder is prepared on the base model. After the update, clusters are fitted on one set of updated-model trajectories and named using a separate validation set; the examples below are held out. The names describe the resulting patterns, without reasoning-phase labels for encoder training.</p><p>In the six-number example, the trajectory distinguishes mathematical reasoning from evaluator-related reasoning and equality-exploit implementation.</p></div>
     <div class="interactive wide" id="macro-widget" aria-busy="true"><div class="widget-heading"><div><p class="small-label">Predictive-only RET · No behavioral training labels</p><h3>Explore the reasoning trajectory</h3></div><label class="select-label">Response<select id="macro-example" disabled><option>Loading trajectories…</option></select></label></div><p class="example-description" id="macro-description"></p><div id="macro-view"></div><p class="data-status" id="macro-status" role="status">Loading recorded macrostates…</p></div>
-    <div class="prose"><p class="macro-supervision-note">Here, RET is learned without behavioral supervision. Adding supervision about a behavior of interest helps organize the macrostates around that behavior; see <a href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">the paper</a> for comparisons.</p>
+    <div class="prose"><p class="macro-supervision-note">Here, RET is learned without behavioral supervision. Adding supervision about a behavior of interest helps organize the macrostates around that behavior; see <a href="https://arxiv.org/abs/2611.37159" target="_blank" rel="noopener">the paper</a> for comparisons.</p>
       <h3 class="subheading">A shift before the first hacking annotation</h3><p>Across hacked responses, the unsupervised macrostates move toward hacking-associated patterns before the first token annotated as hacking. The curve below aligns responses to that annotation and averages their relative similarity to hacking-associated clusters.</p></div>
     <figure class="affinity-figure"><div class="interactive" id="macro-affinity" aria-busy="true"><p class="data-status" id="affinity-status" role="status">Loading macrostate timing…</p></div><figcaption>Mean across available responses from 278 hacked test responses; shading shows 95% bootstrap intervals. Earlier text can already discuss exploits, so this measures a shift relative to annotations, not the reliability of an early-warning detector.</figcaption></figure>
   </section>
@@ -173,15 +173,19 @@
   <section class="prose section citation-section" id="cite">
     <h2>Citation</h2>
     <pre class="bib"><code id="paper-bibtex">@misc{ustaomeroglu2026proactive,
-  title  = {Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving {AI} via Representational Effective Theory},
-  author = {Ustaomeroglu, Muhammed and Qu, Guannan},
-  year   = {2026},
-  eprint = {2611.37159},
+  title         = {Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving {AI} via Representational Effective Theory},
+  author        = {Ustaomeroglu, Muhammed and Qu, Guannan},
+  year          = {2026},
+  eprint        = {2611.37159},
   archivePrefix = {arXiv},
-  url    = {https://arxiv.org/abs/2611.37159v1}
+  url           = {https://arxiv.org/abs/2611.37159}
 }</code></pre>
-    <div class="article-actions"><a class="btn paper-link" href="https://arxiv.org/abs/2611.37159v1" target="_blank" rel="noopener">Read the full paper&nbsp;↗</a><button class="btn" id="cite-copy" type="button" aria-label="Copy BibTeX to clipboard">Copy BibTeX</button><span id="cite-copy-status" role="status"></span></div>
+    <div class="article-actions"><a class="btn paper-link" href="https://arxiv.org/abs/2611.37159" target="_blank" rel="noopener">Paper&nbsp;↗</a><a class="btn" href="https://github.com/ustaomeroglu/RET" target="_blank" rel="noopener">Code&nbsp;↗</a><button class="btn" id="cite-copy" type="button" aria-label="Copy BibTeX to clipboard">Copy BibTeX</button><span id="cite-copy-status" role="status"></span></div>
   </section>
 </main>
+<footer class="prose">
+  <a class="back" href="index.html">&larr;&nbsp; Back to the RET research thread</a>
+  <p>Muhammed Ustaomeroglu, Carnegie Mellon University, Pittsburgh, PA</p>
+</footer>
 </body>
 </html>
