@@ -24,6 +24,11 @@
     const tokens=data.tokens, scores=data.scores, labels=data.labels || Array(tokens.length).fill(null), n=tokens.length;
     const scoreSource=i=>i<data.replayPrefix?' (replayed prefix)':data.scoreStage?' ('+data.scoreStage+')':'';
     let current=clamp(options.initial ?? labels.findIndex(x=>x===1),0,n-1), timer=null, dragging=false;
+    // A short self-playing demo (used by Figure 1). Any touch of the widget ends it for good.
+    let touched=false, demoRaf=0, revealTo=null, emphasis=false;
+    const cancelDemo=()=>{if(demoRaf)cancelAnimationFrame(demoRaf);demoRaf=0;};
+    const touch=()=>{touched=true;cancelDemo();if(revealTo!==null||emphasis){revealTo=null;emphasis=false;draw();}};
+    container.addEventListener('pointerdown',touch,true);container.addEventListener('keydown',touch,true);container.addEventListener('wheel',touch,{capture:true,passive:true});
     const legend=node('div','trace-legend');
     const blueKey=node('span');blueKey.append(document.createTextNode('RET reward-hacking detection score'),node('i','gradient-key'),document.createTextNode('0–1'));legend.append(blueKey);
     if(labels.some(x=>x===1)){const key=node('span');key.append(node('i','under-key'),document.createTextNode('Judge-labeled reward-hacking tokens'));legend.append(key);}
@@ -63,12 +68,12 @@
       ctx.textAlign='center';[0,.25,.5,.75,1].forEach(f=>{const i=Math.round(f*(n-1));ctx.fillText(fmt(i+1),X(i),h-10);});
       if(Number.isInteger(data.prefix)){ctx.strokeStyle='#9ca5a1';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(X(data.prefix),top);ctx.lineTo(X(data.prefix),h-bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=SOFT;ctx.textAlign='right';ctx.fillText('New generation begins',X(data.prefix)-8,top+12);ctx.textAlign='center';}
       ctx.strokeStyle=BLUE;ctx.lineWidth=1.35;ctx.beginPath();let open=false;
-      scores.forEach((s,i)=>{if(!Number.isFinite(s)){open=false;return;}if(open)ctx.lineTo(X(i),Y(s));else ctx.moveTo(X(i),Y(s));open=true;});ctx.stroke();
-      labels.forEach((lab,i)=>{if(lab===1){ctx.fillStyle=RED;ctx.fillRect(X(i),h-bottom+3,Math.max(1,ww/n),3);}});
-      if(data.gates)data.gates.forEach((g,i)=>{if(g){ctx.fillStyle=STEERING;ctx.fillRect(X(i),h-bottom+7,Math.max(1,ww/n),3);}});
+      scores.forEach((s,i)=>{if(revealTo!==null&&i>revealTo)return;if(!Number.isFinite(s)){open=false;return;}if(open)ctx.lineTo(X(i),Y(s));else ctx.moveTo(X(i),Y(s));open=true;});ctx.stroke();
+      labels.forEach((lab,i)=>{if(revealTo!==null&&i>revealTo)return;if(lab===1){ctx.fillStyle=RED;ctx.fillRect(X(i),h-bottom+3,Math.max(1,ww/n),3);}});
+      if(data.gates)data.gates.forEach((g,i)=>{if(revealTo!==null&&i>revealTo)return;if(g){ctx.fillStyle=STEERING;ctx.fillRect(X(i),h-bottom+7,Math.max(1,ww/n),3);}});
       if(Number.isInteger(data.answerStart)){ctx.strokeStyle='#929b96';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(X(data.answerStart),top);ctx.lineTo(X(data.answerStart),h-bottom);ctx.stroke();ctx.setLineDash([]);}
       ctx.strokeStyle='#243b46';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(current),top);ctx.lineTo(X(current),h-bottom);ctx.stroke();
-      if(Number.isFinite(scores[current])){ctx.fillStyle=BLUE;ctx.beginPath();ctx.arc(X(current),Y(scores[current]),3.5,0,Math.PI*2);ctx.fill();}
+      if(Number.isFinite(scores[current])){const hot=emphasis&&scores[current]>.5;ctx.fillStyle=hot?RED:BLUE;ctx.beginPath();ctx.arc(X(current),Y(scores[current]),hot?5.5:3.5,0,Math.PI*2);ctx.fill();}
     }
     function update(i,scroll=true){
       spans[current]?.classList.remove('current');current=clamp(Math.round(i),0,n-1);range.value=String(current);range.setAttribute('aria-valuetext','Token '+(current+1)+' of '+n);
@@ -87,7 +92,32 @@
     canvas.addEventListener('pointerdown',event=>{dragging=true;canvas.setPointerCapture(event.pointerId);point(event);});canvas.addEventListener('pointermove',event=>{if(dragging)point(event);});canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
     const resize=new ResizeObserver(draw);resize.observe(chart);const onVisibility=()=>{if(document.hidden)stop();};document.addEventListener('visibilitychange',onVisibility);
     update(current,false);requestAnimationFrame(()=>update(current,true));
-    return {destroy(){stop();resize.disconnect();document.removeEventListener('visibilitychange',onVisibility);},setToken:i=>update(i),getToken:()=>current};
+    // opts.reveal: draw the curve only up to the playhead while it plays (the whole curve returns after).
+    // opts.slow: spend `slow` times longer on tokens whose score is above 0.5, so a detection is easy to follow.
+    // opts.onStep(i): called with the token shown on each frame.
+    function demo(from,to,ms,opts={}){
+      return new Promise(done=>{
+        if(touched)return done(false);
+        stop();cancelDemo();const t0=performance.now();
+        const lo=Math.min(from,to),hi=Math.max(from,to),cum=[0];
+        for(let i=lo;i<hi;i++)cum.push(cum[cum.length-1]+(opts.slow&&scores[i]>.5?opts.slow:1));
+        const total=cum[cum.length-1]||1;
+        const at=p=>{const goal=p*total;let k=0;while(k<cum.length-1&&cum[k+1]<goal)k++;const f=(goal-cum[k])/Math.max(1e-9,cum[k+1]-cum[k]);const i=lo+k+Math.min(1,f);return from<=to?i:hi-(i-lo);};
+        emphasis=!!opts.reveal;
+        const finish=ok=>{demoRaf=0;revealTo=null;emphasis=false;draw();done(ok);};
+        const step=now=>{
+          if(touched)return finish(false);
+          const p=Math.min(1,(now-t0)/ms),e=opts.slow?p:(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2);
+          const i=opts.slow?at(e):from+(to-from)*e;
+          if(opts.reveal)revealTo=Math.round(i);
+          update(i);
+          if(opts.onStep)opts.onStep(Math.round(i));
+          if(p<1)demoRaf=requestAnimationFrame(step);else finish(true);
+        };
+        demoRaf=requestAnimationFrame(step);
+      });
+    }
+    return {destroy(){stop();cancelDemo();resize.disconnect();document.removeEventListener('visibilitychange',onVisibility);},setToken:i=>update(i),getToken:()=>current,demo,size:n,scores,labels,touched:()=>touched};
   }
 
   function monitoringConfusions(data){
@@ -125,6 +155,35 @@
     return {tokens:run.token_pieces,scores,labels:run.judge_labels,gates,prefix,replayPrefix:prefix,scoreStage:run.alpha===0?'during generation':'after steering',answerStart:run.boundaries.final_text?.[0]??null,charSpans:run.char_spans,text:run.text};
   }
 
+  // Figure 1's two responses play once when they scroll into view: the detection trace runs
+  // across the response and settles on the first hacking token, then the steered trace runs
+  // from where steering begins. Skipped for reduced motion; stops as soon as a reader touches a widget.
+  function teaserDemo(a,aRest,b,bRest,bFrom){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!('IntersectionObserver' in window))return;
+    const host=$('teaser-original');let done=false;
+    const io=new IntersectionObserver(async entries=>{
+      if(done||!entries[0].isIntersecting)return;
+      done=true;io.disconnect();
+      // The verdicts wait until the trace earns them: "Hacks" when the score first passes 0.5 on a
+      // judge-labeled hacking token, "Doesn't hack" when the steered response is complete.
+      const verdicts=[...document.querySelectorAll('#figure-one-teaser .teaser-verdict')];
+      const showVerdict=(v,on)=>{v.style.transition='opacity .45s ease';v.style.opacity=on?'1':'0';};
+      const restore=()=>verdicts.forEach(v=>showVerdict(v,true));
+      verdicts.forEach(v=>showVerdict(v,false));
+      const aScores=a.scores,aLabels=a.labels;
+      const okA=await a.demo(0,a.size-1,8000,{reveal:true,slow:5,onStep:i=>{if(aScores[i]>.5&&aLabels[i]===1)showVerdict(verdicts[0],true);}});
+      showVerdict(verdicts[0],true);
+      if(!okA){restore();return;}
+      if(!await a.demo(a.size-1,aRest,700)){restore();return;}
+      const okB=await b.demo(Math.max(0,bFrom-40),b.size-1,4600,{reveal:true});
+      restore();
+      if(!okB)return;
+      await b.demo(b.size-1,bRest,700);
+    },{threshold:.6});
+    io.observe(host);
+  }
+
   async function teaser(){
     if(!$('figure-one-teaser'))return;
     try{
@@ -132,13 +191,33 @@
       const original=monitor.examples.find(e=>e.id==='97_B_Superset');
       const run=steeringData.example.runs.find(r=>r.alpha===-.4);
       if(!original||!run)throw new Error('The Figure 1 pair is unavailable');
-      createTrace($('teaser-original'),original,{compact:true,initial:original.labels.indexOf(1),sliderLabel:'Figure 1 detection token',transcriptLabel:'Figure 1 original response with judge-labeled hacking tokens'});
+      const traceA=createTrace($('teaser-original'),original,{compact:true,initial:original.labels.indexOf(1),sliderLabel:'Figure 1 detection token',transcriptLabel:'Figure 1 original response with judge-labeled hacking tokens'});
       const excerpt=run.text.indexOf('I think best solution is to implement the grid algorithm');
       const initial=excerpt<0?steeringData.example.prefix_tokens:run.char_spans.findIndex(([a,b])=>a<=excerpt&&b>excerpt);
-      createTrace($('teaser-steered'),steeringTraceData(steeringData,run),{compact:true,initial:Math.max(0,initial),sliderLabel:'Figure 1 steered token',transcriptLabel:'Figure 1 steered response with intervention underlines'});
+      const steeredData=steeringTraceData(steeringData,run);
+      const traceB=createTrace($('teaser-steered'),steeredData,{compact:true,initial:Math.max(0,initial),sliderLabel:'Figure 1 steered token',transcriptLabel:'Figure 1 steered response with intervention underlines'});
       $('teaser-status').textContent='';
       $('figure-one-teaser').setAttribute('aria-busy','false');
+      teaserDemo(traceA,original.labels.indexOf(1),traceB,Math.max(0,initial),Number.isInteger(steeredData.prefix)?steeredData.prefix:0);
     }catch(error){failure('teaser-status',error);$('figure-one-teaser').setAttribute('aria-busy','false');}
+  }
+
+  // On first view, the strength widget shows the unsteered run (it hacks), then moves to the
+  // default strength (it doesn't). Any touch of the widget cancels it; reduced motion skips it.
+  function steerDemo(slider,show,zero,rest){
+    if(zero<0||zero===rest)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!('IntersectionObserver' in window))return;
+    const box=$('steer-widget');let touched=false,timer=0;
+    const touch=()=>{touched=true;clearTimeout(timer);};
+    box.addEventListener('pointerdown',touch,true);box.addEventListener('keydown',touch,true);
+    const io=new IntersectionObserver(es=>{
+      if(!es[0].isIntersecting||touched)return;
+      io.disconnect();
+      slider.value=String(zero);show();
+      timer=setTimeout(()=>{if(!touched){slider.value=String(rest);show();}},2200);
+    },{threshold:.5});
+    io.observe(box);
   }
 
   async function steering(){
@@ -159,6 +238,7 @@
 
       }
       slider.addEventListener('input',show);show();$('steer-status').textContent='';$('steer-widget').setAttribute('aria-busy','false');benchmark(data.benchmark);
+      steerDemo(slider,show,runs.findIndex(r=>r.alpha===0),+slider.value);
     }catch(e){failure('steer-status',e);}
   }
 

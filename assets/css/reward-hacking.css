@@ -438,3 +438,14 @@
 }
 
 .prose .macro-supervision-note { margin:14px 0 24px; font:12px/1.65 var(--sans); color:var(--soft); }
+
+
+/* Animated Figure 1 (ret-pipeline.js) and the live emblem in the mobile pipeline (ret-emblem.js). */
+.teaser-pipeline-desktop[data-ret-pipeline] { aspect-ratio:960/154; }
+.teaser-pipeline-desktop[data-ret-pipeline] > img { display:block; width:100%; height:auto; }
+.ret-pipeline-emblem { display:block; width:88px; height:66px; margin-left:-8px; }
+.nudge-figure { margin-top:32px; margin-bottom:32px; }
+.nudge-art { padding:4px 26px 0; }
+.nudge-figure figcaption { border-top:1px solid var(--rule); }
+@media(max-width:700px){ .nudge-art { padding:4px 14px 0; } }
+@media(prefers-reduced-motion:reduce){ 

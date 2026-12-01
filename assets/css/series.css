@@ -27,3 +27,5 @@
 @media(max-width:600px){.entries li::after{left:28px}}
 
 .placeholder h1{font-size:clamp(32px,4.4vw,48px);line-height:1.15}
+
+.hero-art svg{position:absolute;inset:0}

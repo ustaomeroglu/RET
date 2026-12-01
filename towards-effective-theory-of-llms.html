@@ -9,7 +9,7 @@
 <meta property="og:description" content="A learned macro-level description of LLM computation — interpretable, predictive, and actionable.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
@@ -29,6 +29,7 @@
 <header id="top" class="hero">
   <div class="wrap">
     <a class="paper-return" href="index.html">&larr;&nbsp; Back to the RET research thread</a>
+    <div class="hero-emblem" data-ret-emblem data-stroke="1.5" aria-hidden="true"></div>
     <h1>Understanding, Predicting, and Steering LLM Behavior via <em>Representational Effective Theory</em></h1>
     <p class="authors">Muhammed Ustaomeroglu, Guannan Qu</p>
     <p class="affil">Carnegie Mellon University</p>
@@ -93,6 +94,14 @@
       control flow describe it completely enough to predict behavior, reason about
       correctness, and intervene when something goes wrong.
     </p>
+    <figure class="fig analogy-fig">
+      <div class="analogy-art" data-ret-analogy></div>
+      <figcaption>
+        An effective theory keeps the few variables that matter. Temperature and pressure
+        describe a gas without tracking any molecule; RET learns a macrostate that describes
+        the model&rsquo;s computation without tracking every activation.
+      </figcaption>
+    </figure>
     <p>
       We take LLM interpretability in the same spirit. The model&rsquo;s hidden
       activations form a neural substrate, a <em>microstate</em>. We ask whether a
@@ -550,5 +559,7 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/ret-emblem.js?v=1" defer></script>
+<script src="assets/js/ret-intro.js?v=1" defer></script>
 </body>
 </html>

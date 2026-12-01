@@ -503,3 +503,12 @@ footer .muted{color:var(--ink-faint);font-size:13px}
 
 .paper-return { display:inline-block; margin-bottom:28px; font:14px/1.5 var(--sans); color:var(--accent); }
 footer .paper-return { margin-bottom:12px; }
+
+
+/* Live RET emblem beside the title (ret-emblem.js) and the effective-theory analogy (ret-intro.js). */
+.hero-emblem{float:right;width:190px;height:142px;margin:4px 0 12px 22px;mix-blend-mode:multiply}
+.analogy-fig{margin:30px 0 26px}
+.analogy-art{max-width:640px;margin:0 auto}
+.analogy-fig figcaption{max-width:600px;margin:12px auto 0}
+@media(min-width:1240px){.hero .wrap{position:relative}.hero-emblem{float:none;position:absolute;right:-250px;top:64px;width:220px;height:165px;margin:0}}
+@media(max-width:640px){.hero-emblem{float:none;display:block;width:200px;height:150px;margin:0 auto 14px}}
