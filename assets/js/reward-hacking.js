@@ -3,7 +3,10 @@
   const $ = id => document.getElementById(id);
   const root = 'assets/data/reward-hacking/';
   const paperStyle = getComputedStyle(document.documentElement);
-  const paperColor = name => paperStyle.getPropertyValue('--'+name).trim();
+  // Same values as the :root variables in reward-hacking.css. If this script runs before that
+  // stylesheet has been applied, the variables read as empty and every chart would draw grey.
+  const PAPER_COLORS = {ret:'#0072B2', red:'#B45143', steering:'#008C87', 'score-heat':'#BCD5E6', 'matrix-correct':'#3D739F', 'matrix-error':'#D69579'};
+  const paperColor = name => paperStyle.getPropertyValue('--'+name).trim() || PAPER_COLORS[name] || '';
   const BLUE = paperColor('ret'), RED = paperColor('red'), STEERING = paperColor('steering'), SOFT = '#62675f';
   const tint = (hex,amount) => 'rgb('+[1,3,5].map(i=>Math.round(255+(parseInt(hex.slice(i,i+2),16)-255)*amount)).join(',')+')';
   const fmt = n => Number(n).toLocaleString('en-US');
